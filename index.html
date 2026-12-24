@@ -1,0 +1,333 @@
+<!DOCTYPE html> <!-- Каже браузеру, що це сучасний HTML5 -->
+<html lang="uk"> <!-- Мова документа — українська -->
+
+<head>
+  <meta charset="UTF-8"> <!-- Підтримка кирилиці -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптація під телефон -->
+  <title>Обраний чай</title> <!-- Назва вкладки -->
+
+  <!-- Вбудований CSS: кольори та оформлення прямо в цьому файлі -->
+  <style>
+    /* 1. ПАЛІТРА (змінні): тут зібрані кольори зеленого й чорного чаю */
+    :root {
+      --bg-page: #edf3ee;        /* Світло-зелений фон сторінки (як настій зеленого чаю) */
+      --bg-card: #f9fbf9;        /* Майже білий з легким зеленим відтінком для карток */
+      --tea-black: #181412;      /* Глибокий чорно-коричневий (основний текст і шапка) */
+      --tea-black-soft: #3a2f2a; /* М'якший відтінок чорного чаю для другорядних підписів */
+      --tea-green: #2d6a4f;      /* Насичений зелений (акценти, заголовки секцій, кнопка) */
+      --tea-green-dark: #1b4332; /* Темно-зелений (стан при наведенні курсора) */
+      --tea-green-tint: #dce9e0; /* Ніжно-зелений фон для шапки таблиці та підсвітки */
+      --border-color: #b7cfc0;   /* Тонка рамка в тонах чайного листа */
+    }
+
+    /* 2. БАЗОВІ НАЛАШТУВАННЯ СТОРІНКИ */
+    * {
+      box-sizing: border-box; /* Відступи і рамки не роздувають ширину блоків */
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page); /* Колір фону всієї сторінки */
+      color: var(--tea-black);          /* Колір основного тексту */
+      line-height: 1.6;
+    }
+
+    /* 3. ШАПКА ТА МЕНЮ (контраст чорного чаю + зелений акцент) */
+    .site-header {
+      background-color: var(--tea-black);
+      color: #f4f7f5;
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--tea-green);
+    }
+
+    .site-header h1 {
+      margin: 0 0 14px;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .site-nav a {
+      color: #d8f3dc;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid rgba(216, 243, 220, 0.3);
+      border-radius: 6px;
+    }
+
+    .site-nav a:hover {
+      background-color: var(--tea-green);
+      color: #ffffff;
+    }
+
+    /* 4. КОНТЕЙНЕР І КАРТКИ */
+    .container {
+      max-width: 820px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--tea-green); /* Зелена смужка зліва */
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--tea-green-dark);
+    }
+
+    .card h3 {
+      color: var(--tea-black-soft);
+    }
+
+    .tea-photo {
+      display: block;
+      width: 300px;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+    }
+
+    /* 5. ТАБЛИЦЯ І СТАТИСТИКА */
+    .tea-table {
+      width: 100%;
+      border-collapse: collapse; /* Прибирає подвійні рамки між комірками */
+    }
+
+    .tea-table th,
+    .tea-table td {
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .tea-table th {
+      background-color: var(--tea-green-tint); /* Заголовки таблиці — зелений чай */
+      color: var(--tea-black);
+    }
+
+    .tea-table tbody tr:nth-child(even) {
+      background-color: #f1f6f2; /* Легке чергування рядків */
+    }
+
+    /* 6. ФОРМА І КНОПКА */
+    .tea-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--tea-black-soft);
+    }
+
+    .tea-form input,
+    .tea-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: var(--tea-black);
+    }
+
+    .btn {
+      background-color: var(--tea-green); /* Кнопка в кольорі зеленого чаю */
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--tea-black); /* При наведенні темніє до чорного чаю */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 1. ШАПКА САЙТУ -->
+  <header class="site-header">
+    <h1>Усе про чай</h1>
+
+    <nav class="site-nav">
+      <a href="#about">Про чай</a>
+      <a href="#history">Історія</a>
+      <a href="#details">Більше про чай</a>
+      <a href="#list">Улюблені сорти</a>
+      <a href="#table">Температура заварювання</a>
+      <a href="#stats">Статистика</a>
+      <a href="#contact">Написати</a>
+    </nav>
+  </header>
+
+  <!-- 2. ОСНОВНИЙ КОНТЕНТ -->
+  <main class="container">
+
+    <!-- Секція 1 -->
+    <section id="about" class="card">
+      <h2>Чому саме чай?</h2>
+      <p>
+        Чай — це <strong>найкращий</strong> напій для навчання, відпочинку та розмов.
+        Особливо приємно заварити чашку ввечері, коли сидиш за <em>улюбленим</em> ділом.
+      </p>
+
+      <!-- Для публікації в мережі краще покласти файл у папку проєкту й вказати відносний шлях, наприклад src="tea.jpg" -->
+      <img
+        class="tea-photo"
+        src="чай.jpg"
+        alt="Скляна чашка з гарячим чаєм"
+      >
+    </section>
+
+    <!-- Нова секція: Історія чаю -->
+    <section id="history" class="card">
+      <h2>Історія чаю</h2>
+      <p>
+        За легендою, чай відкрили в Китаї понад 4 000 років тому: вітер заніс листя чайного куща
+        у казанок із гарячою водою імператора <strong>Шень-нуна</strong>. Спочатку напій цінували
+        переважно як тонізуючий засіб, а згодом він став щоденною культурою.
+      </p>
+
+      <ul>
+        <li><strong>Китай і Японія:</strong> формуються традиції культивації, сушіння та чайних церемоній.</li>
+        <li><strong>XVII століття:</strong> морська торгівля привозить чай до Європи, де він спершу є рідкістю.</li>
+        <li><strong>XIX століття:</strong> з’являються великі плантації в Індії та на Цейлоні (Шрі-Ланка).</li>
+        <li><strong>XX століття — сьогодні:</strong> поширюються пакетики, холодний чай і локальні кав’ярні/чайні.</li>
+      </ul>
+    </section>
+
+    <!-- Секція: Більше про чай -->
+    <section id="details" class="card">
+      <h2>Більше про чай</h2>
+
+      <h3>Один кущ — багато смаків</h3>
+      <p>
+        Справжній чорний, зелений, білий та улун роблять з одного й того самого чайного куща
+        <em>Camellia sinensis</em>. Різниця виникає через обробку: скручування, сушіння, прогрівання
+        та ступінь окиснення (ферментації) листа.
+      </p>
+
+      <h3>Як правильно зберігати</h3>
+      <ul>
+        <li>У герметичній банці — подалі від сторонніх запахів (спецій, кави, цитрусів).</li>
+        <li>У темному місці — світло руйнує аромат і колір листа.</li>
+        <li>Без вологи та різких перепадів температури.</li>
+      </ul>
+
+      <h3>Короткі факти та міфи</h3>
+      <p>
+        <strong>Кофеїн:</strong> у чаї він є (теїн), але зазвичай діє м'якше за каву завдяки амінокислоті L-теаніну.
+        <strong>Колір настою:</strong> темний чай не обов'язково міцніший за світлий — усе залежить від сорту та способу заварювання.
+      </p>
+    </section>
+
+    <!-- Секція 2 -->
+    <section id="list" class="card">
+      <h2>Фаворити у світі</h2>
+
+      <ul>
+        <li>Чорний чай (класика)</li>
+        <li>Зелений чай</li>
+        <li>Фруктовий або ягідний</li>
+      </ul>
+
+      <h3>Як готувати:</h3>
+      <ol>
+        <li>Кип'яти воду.</li>
+        <li>Заливай листя або пакетик.</li>
+        <li>Чекай 3–5 хвилин і пий.</li>
+      </ol>
+    </section>
+
+    <!-- Секція 3 -->
+    <section id="table" class="card">
+      <h2>Шпаргалка по заварюванню</h2>
+
+      <table class="tea-table">
+        <thead>
+          <tr>
+            <th>Вид чаю</th>
+            <th>Температура</th>
+            <th>Час</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Зелений</td>
+            <td>75–80 °C</td>
+            <td>2–3 хв</td>
+          </tr>
+          <tr>
+            <td>Чорний</td>
+            <td>95–100 °C</td>
+            <td>3–5 хв</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Секція 4: Статистика (орієнтовні загальні дані без живої перевірки в мережі) -->
+    <section id="stats" class="card">
+      <h2>Статистика популярності</h2>
+
+      <table class="tea-table">
+        <thead>
+          <tr>
+            <th>Вид чаю</th>
+            <th>Роль у світі / ринку</th>
+            <th>Короткий факт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Чорний чай</td>
+            <td>Найбільша частка світового виробництва (~70–75%)</td>
+            <td>Традиційно лідер у Європі, Великій Британії та багатьох країнах СНД</td>
+          </tr>
+          <tr>
+            <td>Зелений чай</td>
+            <td>Другий за масштабами сегмент (~20–25%)</td>
+            <td>Найшвидше зростає інтерес у сегменті ЗСЖ і розсипних сортів</td>
+          </tr>
+          <tr>
+            <td>Фруктовий / трав'яний чай</td>
+            <td>Окрема категорія напоїв</td>
+            <td>Популярний без кофеїну — для вечора, холодних міксів та ароматизації</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Секція 5 -->
+    <section id="contact" class="card">
+      <h2>Порадь свій чай</h2>
+
+      <form class="tea-form">
+        <p>
+          <label for="user-name">Твоє ім'я:</label>
+          <input type="text" id="user-name" placeholder="Введи ім'я">
+        </p>
+
+        <p>
+          <label for="tea-comment">Який чай порадиш?</label>
+          <textarea id="tea-comment" rows="3" placeholder="Напиши що думаєш"></textarea>
+        </p>
+
+        <button type="submit" class="btn">Надіслати</button>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
